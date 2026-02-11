@@ -78,13 +78,13 @@ do_compile() {
 do_deploy() {
     # Copy signed image to DEPLOYDIR and link it to boot image
     if [ -e "${S}/signed-${BOOT_IMAGE_SD}" ]; then
-        install -m 0644 ${S}/signed-${BOOT_IMAGE_SD} ${DEPLOY_DIR_IMAGE}/
-        ln -sf ${DEPLOY_DIR_IMAGE}/signed-${BOOT_IMAGE_SD} ${DEPLOY_DIR_IMAGE}/${BOOT_NAME}
+        install -m 0644 ${S}/signed-${BOOT_IMAGE_SD} ${DEPLOYDIR}/
+        ln -sfr ${DEPLOYDIR}/signed-${BOOT_IMAGE_SD} ${DEPLOYDIR}/signed-${BOOT_NAME}
         # As per https://github.com/Freescale/meta-freescale/commit/161f1b3e69a3cf011a50e9b742fb8c46d61e41e8, create a tagged file.
-        cp ${DEPLOY_DIR_IMAGE}/${BOOT_NAME} ${DEPLOY_DIR_IMAGE}/${BOOT_NAME}.tagged
+        cp ${DEPLOYDIR}/signed-${BOOT_NAME} ${DEPLOYDIR}/signed-${BOOT_NAME}.tagged
         stat -L -cUUUBURNXXOEUZX7+A-XY5601QQWWZ%sEND \
-                ${DEPLOY_DIR_IMAGE}/${BOOT_NAME}.tagged \
-                >> ${DEPLOY_DIR_IMAGE}/${BOOT_NAME}.tagged
+                ${DEPLOYDIR}/signed-${BOOT_NAME}.tagged \
+                >> ${DEPLOYDIR}/signed-${BOOT_NAME}.tagged
     else
         bbfatal "ERROR: Could not deploy Signed image"
     fi
