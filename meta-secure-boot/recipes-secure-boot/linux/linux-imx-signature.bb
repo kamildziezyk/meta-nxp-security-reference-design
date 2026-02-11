@@ -152,8 +152,8 @@ do_deploy:append:ahab() {
 do_deploy:append:hab4() {
 
     if [ -e "${S}/signed-${KERNEL_IMAGETYPE}_pad_ivt.bin" ]; then
-        install -m 0644 ${S}/signed-${KERNEL_IMAGETYPE}_pad_ivt.bin ${DEPLOY_DIR_IMAGE}/signed-${KERNEL_IMAGETYPE}-${MACHINE}.bin
-        ln -sf ${DEPLOY_DIR_IMAGE}/signed-${KERNEL_IMAGETYPE}-${MACHINE}.bin ${DEPLOY_DIR_IMAGE}/${KERNEL_IMAGETYPE}
+        install -m 0644 ${S}/signed-${KERNEL_IMAGETYPE}_pad_ivt.bin ${DEPLOYDIR}/signed-${KERNEL_IMAGETYPE}-${MACHINE}.bin
+        ln -sfr ${DEPLOYDIR}/signed-${KERNEL_IMAGETYPE}-${MACHINE}.bin ${DEPLOYDIR}/signed-${KERNEL_IMAGETYPE}
     else
         bbfatal "Could not deploy Signed image"
     fi
